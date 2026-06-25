@@ -12,11 +12,12 @@
     "test:e2e": "npm run build:nocheck && ./scripts/e2e-docker.sh"
   },
   "dependencies": {
-    "@shoka/web-core": "github:sopranoworks/shoka#684575300d778d525bd0bea53bcd8bd5262c1c72",
+    "@shoka/web-core": "github:sopranoworks/shoka#b6eca573d706e7e2723438c02fdd47b6c23415ff",
     "@tanstack/react-query": "^5.62.0",
     "@tanstack/react-router": "^1.95.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-resizable-panels": "^2.1.9"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
