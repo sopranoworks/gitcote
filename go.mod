@@ -7,7 +7,7 @@ require (
 	github.com/go-git/go-git/v6 v6.0.0-alpha.4
 	github.com/gorilla/websocket v1.5.3
 	github.com/modelcontextprotocol/go-sdk v1.6.0
-	github.com/sopranoworks/shoka/pkg v0.0.0-20260625141330-72b0f667cc7c
+	github.com/sopranoworks/shoka/pkg v0.0.0-20260625153853-744d57adef65
 	go.etcd.io/bbolt v1.4.3
 	go.yaml.in/yaml/v4 v4.0.0-rc.2
 	golang.org/x/crypto v0.52.0
