@@ -1,4 +1,4 @@
-module github.com/sopranoworks/gityard
+module github.com/sopranoworks/gitcote
 
 go 1.26.2
 
