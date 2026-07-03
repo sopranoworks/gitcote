@@ -79,7 +79,7 @@ func run(cfg *Config, logger *slog.Logger) error {
 		return fmt.Errorf("create storage base dir: %w", err)
 	}
 
-	// ---- User store (B-28 multi-user login backing /auth/* and /ws/ui) ----
+	// ---- User store (multi-user login backing /auth/* and /ws/ui) ----
 	totpKey, err := userstore.ResolveTOTPKey(
 		cfg.Server.Auth.Users.TOTPEncryptionKey,
 		filepath.Join(cfg.Storage.BaseDir, "userstore.key"),
@@ -172,7 +172,7 @@ func run(cfg *Config, logger *slog.Logger) error {
 
 	// ---- Web/non-MCP authenticator (static-bearer + WS origin policy ONLY) ----
 	// Never carries the OAuth ValidateToken closure: an OAuth access token is an
-	// MCP-client credential and must not gate a browser route (Shoka B-50 separation).
+	// MCP-client credential and must not gate a browser route (the same separation Shoka keeps).
 	webAuth := auth.New(auth.Config{
 		Enabled:        cfg.Server.Auth.Enabled,
 		Tokens:         cfg.Server.Auth.Tokens,

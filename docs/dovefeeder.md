@@ -17,8 +17,8 @@ and dovefeeder launches the carrier pigeons that fly off to do coding work.
 - **Dogfooding** — run coding agents against GitCote during development.
 - **Ad-hoc tasks** — one-off agent coding jobs from the command line.
 - **CI integration** — script agent-driven changes in a pipeline.
-- **Bridge tool** — fills the gap until Rohrpost (the full agent dispatch
-  system) is implemented.
+- **Bridge tool** — fills the gap until a full agent dispatch
+  system is implemented.
 
 ## Installation
 

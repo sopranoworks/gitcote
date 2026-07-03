@@ -73,7 +73,7 @@ type MCPPlainConfig struct {
 }
 
 // MCPOAuthConfig is the OAuth (external) MCP transport. Its PRESENCE (a non-empty
-// listen) is what enables the OAuth authorization server, mirroring Shoka's B-50.
+// listen) is what enables the OAuth authorization server, the same way Shoka does.
 type MCPOAuthConfig struct {
 	Listen           string `yaml:"listen"`
 	ExternalURL      string `yaml:"external_url"`
