@@ -298,7 +298,7 @@ func authorizePR(ctx context.Context, namespace, project string, level authz.Lev
 func registerPRTools(mcpServer *mcp.Server, gitStore *git.Store, sc *seedContext, ec *eventContext) {
 	mcp.AddTool(mcpServer, &mcp.Tool{
 		Name:        "create_pull_request",
-		Description: "Create a pull request. Optionally attach order_files (what the coder was told to implement) and result_files (what the coder produced) as opaque absolute paths.",
+		Description: "Create a pull request. Optionally attach order_files (what the coder was told to implement) and result_files (what the coder produced) as opaque B-47 absolute paths.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in createPRInput) (*mcp.CallToolResult, createPROutput, error) {
 		if err := authorizePR(ctx, in.Namespace, in.ProjectName, authz.LevelWrite); err != nil {
 			return nil, createPROutput{}, fmt.Errorf("access denied")
@@ -714,8 +714,8 @@ type createPRInput struct {
 	TargetBranch string   `json:"target_branch,omitempty" jsonschema:"the target branch (defaults to HEAD / default branch)"`
 	Title        string   `json:"title" jsonschema:"required,the PR title"`
 	Description  string   `json:"description,omitempty" jsonschema:"optional description"`
-	OrderFiles   []string `json:"order_files,omitempty" jsonschema:"optional absolute paths for order/instruction files"`
-	ResultFiles  []string `json:"result_files,omitempty" jsonschema:"optional absolute paths for result/report files"`
+	OrderFiles   []string `json:"order_files,omitempty" jsonschema:"optional B-47 absolute paths for order/instruction files"`
+	ResultFiles  []string `json:"result_files,omitempty" jsonschema:"optional B-47 absolute paths for result/report files"`
 }
 
 type createPROutput struct {
@@ -743,7 +743,7 @@ type approvePRInput struct {
 	Namespace   string   `json:"namespace" jsonschema:"the namespace"`
 	ProjectName string   `json:"project_name" jsonschema:"required,the project name"`
 	Number      uint32   `json:"number" jsonschema:"required,the PR number"`
-	ReviewFiles []string `json:"review_files,omitempty" jsonschema:"optional absolute paths for review files"`
+	ReviewFiles []string `json:"review_files,omitempty" jsonschema:"optional B-47 absolute paths for review files"`
 }
 
 type approvePROutput struct {
@@ -764,7 +764,7 @@ type rejectPRInput struct {
 	ProjectName string   `json:"project_name" jsonschema:"required,the project name"`
 	Number      uint32   `json:"number" jsonschema:"required,the PR number"`
 	Reason      string   `json:"reason,omitempty" jsonschema:"optional rejection reason"`
-	ReviewFiles []string `json:"review_files,omitempty" jsonschema:"optional absolute paths for review files"`
+	ReviewFiles []string `json:"review_files,omitempty" jsonschema:"optional B-47 absolute paths for review files"`
 }
 
 type rejectPROutput struct {
